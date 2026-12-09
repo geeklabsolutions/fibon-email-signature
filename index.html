@@ -173,7 +173,7 @@ footer p{margin:0}
       </div>
 
       <div class="fpanel" id="fp-banners" role="tabpanel" aria-labelledby="ft-banners" hidden>
-        <label class="check" for="f-notice"><input id="f-notice" type="checkbox"><span>Notice<span class="hint">A Carbon Blue strip under your signature, like the festive notice Fibon sent last year: the office closure dates, or your own leave dates and who to contact.</span></span></label>
+        <label class="check" for="f-notice"><input id="f-notice" type="checkbox"><span>Notice<span class="hint">A short message inside your signature, under your details, like the festive notice Fibon sent last year: the office closure dates, or your own leave dates and who to contact.</span></span></label>
         <div class="sub" id="noticebox" hidden>
           <div class="field">
             <span class="lab" id="ntype-l">Type</span>
@@ -260,7 +260,7 @@ footer p{margin:0}
         <li>Clear the editing box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>) and select <strong>Save</strong>.</li>
         <li>Choose it as the default for new messages and for replies and forwards.</li>
       </ol>
-      <div class="tip"><p>Send yourself a test email afterwards to check that the logo loads and turns, and that the icons and any notice or banner show.</p></div>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the O loads and turns, and that any notice or banner shows.</p></div>
     </div>
     <div id="p-gmail" class="pane" role="tabpanel" aria-labelledby="t-gmail" hidden>
       <ol class="steps">
@@ -281,7 +281,7 @@ footer p{margin:0}
         <li>Untick <strong>Always match my default message font</strong>.</li>
         <li>Click in the right-hand box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>), then choose it under <strong>Choose signature</strong> and close the window.</li>
       </ol>
-      <div class="tip"><p>Send yourself a test email afterwards to check that the logo loads and turns, and that the icons and any notice or banner show.</p></div>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the O loads and turns, and that any notice or banner shows.</p></div>
     </div>
     <div id="p-phone" class="pane" role="tabpanel" aria-labelledby="t-phone" hidden>
       <ol class="steps">
@@ -310,8 +310,8 @@ footer p{margin:0}
         </ol>
         <h3 style="margin-top:24px">Banners</h3>
         <ul class="list">
-          <li><strong>Notice:</strong> a Carbon Blue strip with an optional heading, the dates, who to contact for anything urgent and a closing line. <strong>Office closure</strong> reads “Fibon’s offices will be closed from … and will re-open on …”. <strong>I’m on leave</strong> reads “I’m away from … and back on …”. Leave any line empty to drop it.</li>
-          <li><strong>Image banner:</strong> any picture that’s already online, shown up to 600&nbsp;px wide under your details and scaled down to fit on phones. Use a PNG, JPG or GIF, ideally 1200&nbsp;px wide so it’s sharp on good screens, and add a link if it should open a page.</li>
+          <li><strong>Notice:</strong> a short message inside the signature, under your details, with an optional heading in Energy Green, the dates, who to contact for anything urgent and a closing line. <strong>Office closure</strong> reads “Fibon’s offices will be closed from … and will re-open on …”. <strong>I’m on leave</strong> reads “I’m away from … and back on …”. Leave any line empty to drop it.</li>
+          <li><strong>Image banner:</strong> any picture that’s already online, shown up to 600&nbsp;px wide under the signature and scaled down to fit on phones. Use a PNG, JPG or GIF, ideally 1200&nbsp;px wide so it’s sharp on good screens, and add a link if it should open a page.</li>
           <li>You can use both. The notice sits above the image banner.</li>
         </ul>
         <h3 style="margin-top:24px">The two logos</h3>
@@ -321,18 +321,18 @@ footer p{margin:0}
         </ul>
         <h3 style="margin-top:24px">On phones</h3>
         <ul class="list">
-          <li>The signature fits phone screens: your details move under the logo, and the numbers, notice and banner wrap or shrink to fit. On a computer it stays side by side.</li>
+          <li>The signature fits phone screens: your details move under the O, and the numbers, notice and banner wrap or shrink to fit. On a computer the O and your details sit side by side.</li>
           <li>Switch the preview between <strong>Computer</strong> and <strong>Phone</strong> to see both.</li>
         </ul>
       </div>
       <div>
         <h3>In the HTML file</h3>
         <ul class="list">
-          <li>The sign-off, name, job title, office number and mobile sit straight after the <code>&lt;!-- SIGN-OFF --&gt;</code>, <code>&lt;!-- NAME --&gt;</code>, <code>&lt;!-- TITLE --&gt;</code>, <code>&lt;!-- PHONE --&gt;</code> and <code>&lt;!-- MOBILE --&gt;</code> markers. A line left empty on this page is left out of the file. The name is written in capitals, as in the signature.</li>
+          <li>The sign-off, name, job title, office number and mobile sit straight after the <code>&lt;!-- SIGN-OFF --&gt;</code>, <code>&lt;!-- NAME --&gt;</code>, <code>&lt;!-- TITLE --&gt;</code>, <code>&lt;!-- PHONE --&gt;</code> and <code>&lt;!-- MOBILE --&gt;</code> markers. A line left empty on this page is left out of the file. The job title is shown in capitals, so type it in capitals when you edit the file.</li>
           <li>Every link is an <code>href="…"</code> value. Phone links are written <code>tel:+27105903069</code> with no spaces, and email links start with <code>mailto:</code>.</li>
           <li>The notice sits between <code>&lt;!-- NOTICE START --&gt;</code> and <code>&lt;!-- NOTICE END --&gt;</code>, and the image banner between <code>&lt;!-- BANNER START --&gt;</code> and <code>&lt;!-- BANNER END --&gt;</code>. Delete everything between a pair of markers, markers included, to remove it.</li>
           <li>To swap the animated logo for the still one, change <code>fibon-signature-o.gif</code> to <code>fibon-signature-o.png</code>. Or switch to Still on this page and copy again.</li>
-          <li>The logo and icons load from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
+          <li>The O and the Fibon logo load from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
         </ul>
         <div class="codehead"><h3 id="code-h">Current HTML code</h3><button class="btn small" type="button" id="copyCode">Copy HTML code</button></div>
         <p class="status" id="status2" role="status" aria-live="polite"></p>
@@ -350,15 +350,17 @@ footer p{margin:0}
 {
 const PROD = 'https://geeklabsolutions.github.io/fibon-email-signature/images/';
 const LOCAL = 'images/';
-const FILES = {anim: 'fibon-signature-o.gif', still: 'fibon-signature-o.png', phone: 'icon-phone.png', web: 'icon-web.png', pin: 'icon-location.png'};
+const FILES = {anim: 'fibon-signature-o.gif', still: 'fibon-signature-o.png', mark: 'fibon-wordmark-white.png'};
 // A file hosted somewhere else (for example on fibon.co.za) can replace its GitHub Pages address here,
 // for example {anim: 'https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif'}.
 const HOSTED = {};
 const SITE = 'https://fibon.co.za/';
 const MAP = 'https://maps.google.com/?q=Thornhill+Office+Park,+94+Bekker+Road,+Vorna+Valley,+Midrand,+1686';
 const F = 'Arial,Helvetica,sans-serif';
-const NAVY = '#0A2740', BLUE = '#55B2C7', GREEN = '#BFEB85', INK = '#0C1927', GREY = '#5B6666';
-const LOGO = {w: 140, h: 140, top: 15};
+// Fibon brand guide: Carbon Blue (panel #0A2740, deeper #081627 footer), Power Blue, Energy Green, Dark Carbon Blue text, Trading Grey.
+const NAVY = '#0A2740', DEEP = '#081627', LINE = '#26445F', BLUE = '#55B2C7', GREEN = '#BFEB85', INK = '#0C1927', GREY = '#5B6666', SOFT = '#C9D3DD';
+const LOGO = {w: 112, h: 112};
+const MARK = {w: 96, h: 26};
 const DISCLAIMER = 'This email message and any attached files are confidential and may be legally privileged. It is intended solely for the addressee. Except as specifically agreed in writing by Fibon Group (Pty) Ltd., Fibon Renewable Energy (Pty) Ltd., and/or its subsidiaries or affiliates, this content shall not be copied, reproduced, distributed, or disclosed to any other party whatsoever. Unless you are the intended recipient, any use, copying, or disclosure of the information is prohibited and may be unlawful. If you have received this message in error, please advise the sender and delete the message and its attachments.';
 const NOTICE_TEXT = {
   office: {head: '', close: 'We wish you a wonderful festive season and look forward to assisting you in the new year.', from: 'First day closed', to: 'Open again on', warn: 'The “open again” date is on or before the first day closed.', example: 'e.g. Our offices are closed over the festive season'},
@@ -412,24 +414,24 @@ function segHTML(seg) {
 function NOTICE(v) {
   const lines = noticeLines(v);
   const rows = [];
-  if (v.nhead) rows.push(`<p style="margin:0;${css('0', 15, 21, `font-weight:bold;color:${GREEN};`)}">${esc(v.nhead)}</p>`);
-  for (const l of lines) rows.push(`<p style="margin:${rows.length ? 5 : 0}px 0 0;${css('0', 13, 20, 'color:#FFFFFF;')}">${segHTML(l)}</p>`);
-  if (v.nclose) rows.push(`<p style="margin:${rows.length ? 5 : 0}px 0 0;${css('0', 13, 20, 'color:#FFFFFF;')}">${esc(v.nclose)}</p>`);
+  if (v.nhead) rows.push(`<p style="margin:0;${css('0', 14, 20, `font-weight:bold;color:${GREEN};`)}">${esc(v.nhead)}</p>`);
+  for (const l of lines) rows.push(`<p style="margin:${rows.length ? 4 : 0}px 0 0;${css('0', 13, 20, 'color:#FFFFFF;')}">${segHTML(l)}</p>`);
+  if (v.nclose) rows.push(`<p style="margin:${rows.length ? 4 : 0}px 0 0;${css('0', 13, 20, `color:${SOFT};`)}">${esc(v.nclose)}</p>`);
   if (!rows.length) return '';
   return `
-  <!-- NOTICE START -->
-  <tr>
-    <td style="padding:10px 0 0 0;">
-      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" bgcolor="${NAVY}" style="width:100%;max-width:600px;border-collapse:collapse;background-color:${NAVY};">
+        <!-- NOTICE START -->
         <tr>
-          <td align="center" bgcolor="${NAVY}" style="padding:15px 18px 16px;background-color:${NAVY};text-align:center;font-family:${F};">
-            ${rows.join('\n            ')}
+          <td bgcolor="${NAVY}" style="padding:0 20px 24px 28px;background-color:${NAVY};">
+            <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="padding:16px 0 0 0;border-top:1px solid ${LINE};font-family:${F};">
+                  ${rows.join('\n                  ')}
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
-      </table>
-    </td>
-  </tr>
-  <!-- NOTICE END -->`;
+        <!-- NOTICE END -->`;
 }
 function BANNER(v) {
   const img = `<img src="${esc(v.bsrc)}" width="${v.bw}" height="${v.bh}" alt="${esc(v.balt || 'Fibon')}" style="display:block;width:100%;max-width:${v.bw}px;height:auto;border:0;font-family:${F};font-size:14px;line-height:20px;font-weight:bold;color:${INK};">`;
@@ -443,67 +445,69 @@ function BANNER(v) {
   <!-- BANNER END -->`;
 }
 const SIG = (v, img) => {
+  const label = t => `<b style="font-size:11px;color:${GREEN};">${t}</b>&nbsp;&nbsp;`;
   const nums = [];
-  if (v.phone) nums.push(`<!-- PHONE --><a href="tel:${esc(tel(v.phone))}" style="color:#FFFFFF;text-decoration:none;">${nb(v.phone)}</a>`);
-  if (v.mobile) nums.push(`<!-- MOBILE --><a href="tel:${esc(tel(v.mobile))}" style="color:#FFFFFF;text-decoration:none;">${nb(v.mobile)}</a>`);
-  // Each number stays whole; on narrow screens the line breaks at the divider, never inside a number.
-  const phoneLine = nums.map((n, i) => i ? `&nbsp;<span style="color:${BLUE};">|</span> <span style="white-space:nowrap;">${n}</span>` : `<span style="white-space:nowrap;">${n}</span>`).join('');
-  const row = (k, html, gap) => `
-                          <tr>
-                            <td width="26" valign="top" style="width:26px;padding:${gap + 3}px 0 0 0;vertical-align:top;"><img src="${img(k)}" width="16" height="16" alt="" style="display:block;width:16px;height:16px;border:0;"></td>
-                            <td valign="top" style="${css(gap + 'px 0 0 0', 14, 22, 'letter-spacing:0.3px;color:#FFFFFF;vertical-align:top;')}">${html}</td>
-                          </tr>`;
-  const rows = [];
-  if (phoneLine) rows.push(row('phone', phoneLine, 0));
-  rows.push(row('web', `<a href="${SITE}" style="color:#FFFFFF;text-decoration:none;">www.fibon.co.za</a>`, rows.length ? 8 : 0));
-  rows.push(row('pin', `<a href="${MAP}" style="color:#FFFFFF;text-decoration:none;">Thornhill Office Park<br>Johannesburg, South Africa</a>`, 8));
+  if (v.phone) nums.push(`<span style="white-space:nowrap;">${label('T')}<a href="tel:${esc(tel(v.phone))}" style="color:#FFFFFF;text-decoration:none;"><!-- PHONE -->${nb(v.phone)}</a></span>`);
+  if (v.mobile) nums.push(`<span style="white-space:nowrap;">${label('M')}<a href="tel:${esc(tel(v.mobile))}" style="color:#FFFFFF;text-decoration:none;"><!-- MOBILE -->${nb(v.mobile)}</a></span>`);
+  // The two numbers share a line on a computer and wrap between them, never inside one, on a phone.
+  const phones = nums.join('&nbsp;&nbsp;&nbsp;&nbsp; ');
   const notice = v.noticeOn ? NOTICE(v) : '';
   const ban = v.bannerOn ? BANNER(v) : '';
   return `<table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:${F};">${v.signoff ? `
-  <!-- SIGN-OFF -->
   <tr>
-    <td style="${css('0 0 16px 0', 15, 20, `color:${INK};`)}">${esc(v.signoff)}</td>
+    <td style="${css('0 0 16px 0', 15, 20, `color:${INK};`)}"><!-- SIGN-OFF -->${esc(v.signoff)}</td>
   </tr>` : ''}
   <tr>
     <td style="padding:0;">
       <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" bgcolor="${NAVY}" style="width:100%;max-width:600px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:${NAVY};">
         <tr>
-          <td bgcolor="${NAVY}" style="padding:20px 12px 22px 32px;background-color:${NAVY};">
-            <!-- The logo and the details are two left-aligned tables: side by side on a computer, the details drop under the logo on a phone. -->
+          <td bgcolor="${NAVY}" style="padding:26px 20px 26px 28px;background-color:${NAVY};">
+            <!-- The O and the details are two left-aligned tables: side by side on a computer, the details drop under the O on a phone. -->
             <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
               <tr>
-                <td valign="top" style="width:${LOGO.w}px;padding:${LOGO.top}px 36px 22px 0;vertical-align:top;">
-                  <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.anim ? 'anim' : 'still')}" width="${LOGO.w}" height="${LOGO.h}" alt="Fibon" style="display:block;width:${LOGO.w}px;min-width:${LOGO.w}px;height:${LOGO.h}px;border:0;font-family:${F};font-size:24px;line-height:${LOGO.h}px;font-weight:bold;color:#FFFFFF;"></a>
+                <td valign="top" style="width:${LOGO.w}px;padding:0 26px 18px 0;vertical-align:top;">
+                  <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.anim ? 'anim' : 'still')}" width="${LOGO.w}" height="${LOGO.h}" alt="Fibon" style="display:block;width:${LOGO.w}px;min-width:${LOGO.w}px;height:${LOGO.h}px;border:0;font-family:${F};font-size:20px;line-height:${LOGO.h}px;font-weight:bold;color:#FFFFFF;"></a>
                 </td>
               </tr>
             </table>
-            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="310" style="width:100%;max-width:310px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="330" style="width:100%;max-width:330px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+              <tr><td style="${css('4px 0 0 0', 21, 26, 'font-weight:bold;color:#FFFFFF;')}"><!-- NAME -->${esc(v.name)}</td></tr>${v.title ? `
               <tr>
-                <td valign="top" style="padding:1px 0 2px 30px;border-left:1px solid #FFFFFF;vertical-align:top;">
+                <td style="padding:8px 0 0 0;">
                   <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
-                    <!-- NAME -->
-                    <tr><td style="${css('0', 20, 26, 'font-weight:bold;letter-spacing:0.5px;color:#FFFFFF;')}">${esc(v.name.toUpperCase())}</td></tr>${v.title ? `
-                    <!-- TITLE -->
-                    <tr><td style="${css('4px 0 0 0', 15, 21, `font-weight:bold;color:${BLUE};`)}">${esc(v.title)}</td></tr>` : ''}
                     <tr>
-                      <td style="padding:12px 0 0 0;">
-                        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows.join('')}
-                        </table>
-                      </td>
+                      <td valign="middle" style="width:22px;padding:0 10px 0 0;vertical-align:middle;"><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="22" style="border-collapse:collapse;"><tr><td height="2" bgcolor="${GREEN}" style="height:2px;font-size:1px;line-height:1px;mso-line-height-rule:exactly;background-color:${GREEN};">&nbsp;</td></tr></table></td>
+                      <td style="${css('0', 11, 16, `font-weight:bold;letter-spacing:1.6px;color:${BLUE};`)}"><!-- TITLE -->${esc(v.title.toUpperCase())}</td>
                     </tr>
                   </table>
                 </td>
+              </tr>` : ''}${phones ? `
+              <tr><td style="${css('16px 0 0 0', 14, 22, 'color:#FFFFFF;')}">${phones}</td></tr>` : ''}
+              <tr><td style="${css((phones ? 4 : 16) + 'px 0 0 0', 14, 22, 'color:#FFFFFF;')}">${label('A')}<a href="${MAP}" style="color:#FFFFFF;text-decoration:none;">Thornhill Office Park, Johannesburg</a></td></tr>
+            </table>
+          </td>
+        </tr>${notice}
+        <tr>
+          <td bgcolor="${DEEP}" style="padding:14px 20px 14px 28px;background-color:${DEEP};">
+            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+              <tr>
+                <td style="padding:4px 18px 4px 0;"><a href="${SITE}" style="text-decoration:none;"><img src="${img('mark')}" width="${MARK.w}" height="${MARK.h}" alt="Fibon" style="display:block;width:${MARK.w}px;height:${MARK.h}px;border:0;font-family:${F};font-size:16px;line-height:${MARK.h}px;font-weight:bold;color:#FFFFFF;"></a></td>
+              </tr>
+            </table>
+            <table role="presentation" align="right" border="0" cellspacing="0" cellpadding="0" style="border-collapse:separate;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+              <tr>
+                <td style="border:1px solid ${BLUE};border-radius:999px;${css('6px 16px', 12, 20, 'letter-spacing:0.4px;')}"><a href="${SITE}" style="color:#FFFFFF;text-decoration:none;">www.fibon.co.za&nbsp;&nbsp;<span style="color:${GREEN};">&rarr;</span></a></td>
               </tr>
             </table>
           </td>
         </tr>
       </table>
     </td>
-  </tr>${notice}${ban}
+  </tr>${ban}
   <tr>
     <td style="padding:14px 0 0 0;">
       <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" style="width:100%;max-width:600px;border-collapse:collapse;">
-        <tr><td style="${css('0', 11, 16, `color:${GREY};`)}">${DISCLAIMER}</td></tr>
+        <tr><td style="${css('0', 10, 15, `color:${GREY};`)}">${DISCLAIMER}</td></tr>
       </table>
     </td>
   </tr>
@@ -537,7 +541,7 @@ function plain(v) {
   L.push(v.name, (v.title ? v.title + ' | ' : '') + 'Fibon');
   if (v.phone) L.push('T ' + v.phone);
   if (v.mobile) L.push('M ' + v.mobile);
-  L.push('W www.fibon.co.za', 'Thornhill Office Park, Johannesburg, South Africa');
+  L.push('W www.fibon.co.za', 'A Thornhill Office Park, Johannesburg');
   if (v.noticeOn) {
     L.push('');
     if (v.nhead) L.push(v.nhead);
