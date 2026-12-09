@@ -17,7 +17,7 @@ A redesign of the image signature Fibon has been sending (Canva design "Fibon Te
 - The name is written in normal case, following the brand guide's sentence-case rule. The old image signature used capitals.
 - Small text labels instead of icons, so everything still reads when an email app blocks images. Only the O and the footer logo are images.
 - Fibon's own disclaimer under the card, unchanged, in Trading Grey `#5B6666`.
-- Arial for the text. Email apps don't carry Inter, the brand font, and classic Outlook can fall back to Times New Roman when the first font isn't installed. The page itself uses Inter.
+- The text uses the closest installed font to Inter, the brand font, because email apps can't download fonts: Segoe UI on Windows, Inter where it's installed, Roboto on Android and Helvetica Neue on Apple devices, then Arial. Segoe UI comes first because classic Outlook only reads the first font in the list and shows Times New Roman if that font isn't installed. The page itself loads Inter.
 - The pill shows www.fibon.co.za and links straight to https://fibon.co.za/ (the www address redirects there). The address reads "Thornhill Office Park, Johannesburg" and links to 94 Bekker Road, Vorna Valley, Midrand, as listed on fibon.co.za.
 
 ## The animated O
@@ -60,7 +60,7 @@ Keep this repository public and GitHub Pages switched on (Settings > Pages > Dep
 
 ## Editing
 
-- **On the page:** change the details or banners, then copy again. Each browser remembers what was typed. Empty fields show as greyed-out placeholders in the preview (Your name, YOUR JOB TITLE, Your mobile) so the whole layout is visible; copies and the HTML code never include them. **Clear my details** puts back the defaults (sign-off "Kind regards" and the office number 010 590 3069) and leaves the banners alone.
+- **On the page:** change the details or banners, then copy again. Each browser remembers what was typed. Empty fields show as greyed-out placeholders in the preview (Your name, YOUR JOB TITLE) so the whole layout is visible; copies and the HTML code never include them. **Clear my details** puts back the defaults (sign-off "Kind regards" and the office number 010 590 3069) and leaves the banners alone.
 - **In `signature.html`:** the sign-off, name, job title, office number and mobile sit straight after the `<!-- SIGN-OFF -->`, `<!-- NAME -->`, `<!-- TITLE -->`, `<!-- PHONE -->` and `<!-- MOBILE -->` markers. Lines left empty on the page are left out of the file. The job title is shown in capitals, so type it in capitals when editing the file. Every link is an `href` value. Phone links are written `tel:+27105903069`, with no spaces.
 - **Notice and banner:** they sit between `<!-- NOTICE START -->` / `<!-- NOTICE END -->` and `<!-- BANNER START -->` / `<!-- BANNER END -->`. Delete a block, markers included, to remove it.
 - **Still logo:** switch to Still on the page and copy again, or in `signature.html` change `fibon-signature-o.gif` to `fibon-signature-o.png`.

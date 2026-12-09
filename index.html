@@ -356,7 +356,10 @@ const FILES = {anim: 'fibon-signature-o.gif', still: 'fibon-signature-o.png', ma
 const HOSTED = {};
 const SITE = 'https://fibon.co.za/';
 const MAP = 'https://maps.google.com/?q=Thornhill+Office+Park,+94+Bekker+Road,+Vorna+Valley,+Midrand,+1686';
-const F = 'Arial,Helvetica,sans-serif';
+// Email apps can't download Inter, Fibon's brand font, so the signature lists the closest installed fonts.
+// Segoe UI comes first because classic Outlook only reads the first font and shows Times New Roman if it isn't installed;
+// every Windows PC has Segoe UI. Then Inter where installed, Roboto (Android), Helvetica Neue (Apple), Arial.
+const F = "'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif";
 // Fibon brand guide: Carbon Blue (panel #0A2740, deeper #081627 footer), Power Blue, Energy Green, Dark Carbon Blue text, Trading Grey.
 const NAVY = '#0A2740', DEEP = '#081627', LINE = '#26445F', BLUE = '#55B2C7', GREEN = '#BFEB85', INK = '#0C1927', GREY = '#5B6666', SOFT = '#C9D3DD';
 const LOGO = {w: 112, h: 112};
@@ -453,7 +456,6 @@ const SIG = (v, img) => {
   const nums = [];
   if (v.phone) nums.push(`<span style="white-space:nowrap;">${label('T')}<a href="tel:${esc(tel(v.phone))}" style="color:#FFFFFF;text-decoration:none;"><!-- PHONE -->${nb(v.phone)}</a></span>`);
   if (v.mobile) nums.push(`<span style="white-space:nowrap;">${label('M')}<a href="tel:${esc(tel(v.mobile))}" style="color:#FFFFFF;text-decoration:none;"><!-- MOBILE -->${nb(v.mobile)}</a></span>`);
-  else if (hint) nums.push(`<span style="white-space:nowrap;">${label('M')}${ph('Your&nbsp;mobile')}</span>`);
   // The two numbers share a line on a computer and wrap between them, never inside one, on a phone.
   const phones = nums.join('&nbsp;&nbsp;&nbsp;&nbsp; ');
   const notice = v.noticeOn ? NOTICE(v) : '';
