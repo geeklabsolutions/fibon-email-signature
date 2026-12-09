@@ -446,9 +446,14 @@ function BANNER(v) {
 }
 const SIG = (v, img) => {
   const label = t => `<b style="font-size:11px;color:${GREEN};">${t}</b>&nbsp;&nbsp;`;
+  // On this page the preview shows greyed-out placeholders for empty fields, so the whole layout is visible.
+  // Copied signatures and the HTML code never include them.
+  const hint = img === local;
+  const ph = t => `<span style="color:#7E93A7;">${t}</span>`;
   const nums = [];
   if (v.phone) nums.push(`<span style="white-space:nowrap;">${label('T')}<a href="tel:${esc(tel(v.phone))}" style="color:#FFFFFF;text-decoration:none;"><!-- PHONE -->${nb(v.phone)}</a></span>`);
   if (v.mobile) nums.push(`<span style="white-space:nowrap;">${label('M')}<a href="tel:${esc(tel(v.mobile))}" style="color:#FFFFFF;text-decoration:none;"><!-- MOBILE -->${nb(v.mobile)}</a></span>`);
+  else if (hint) nums.push(`<span style="white-space:nowrap;">${label('M')}${ph('Your&nbsp;mobile')}</span>`);
   // The two numbers share a line on a computer and wrap between them, never inside one, on a phone.
   const phones = nums.join('&nbsp;&nbsp;&nbsp;&nbsp; ');
   const notice = v.noticeOn ? NOTICE(v) : '';
@@ -471,13 +476,13 @@ const SIG = (v, img) => {
               </tr>
             </table>
             <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="330" style="width:100%;max-width:330px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
-              <tr><td style="${css('4px 0 0 0', 21, 26, 'font-weight:bold;color:#FFFFFF;')}"><!-- NAME -->${esc(v.name)}</td></tr>${v.title ? `
+              <tr><td style="${css('4px 0 0 0', 21, 26, 'font-weight:bold;color:#FFFFFF;')}">${v.missingName && hint ? ph('Your name') : '<!-- NAME -->' + esc(v.name)}</td></tr>${v.title || hint ? `
               <tr>
                 <td style="padding:8px 0 0 0;">
                   <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
                     <tr>
                       <td valign="middle" style="width:22px;padding:0 10px 0 0;vertical-align:middle;"><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="22" style="border-collapse:collapse;"><tr><td height="2" bgcolor="${GREEN}" style="height:2px;font-size:1px;line-height:1px;mso-line-height-rule:exactly;background-color:${GREEN};">&nbsp;</td></tr></table></td>
-                      <td style="${css('0', 11, 16, `font-weight:bold;letter-spacing:1.6px;color:${BLUE};`)}"><!-- TITLE -->${esc(v.title.toUpperCase())}</td>
+                      <td style="${css('0', 11, 16, `font-weight:bold;letter-spacing:1.6px;color:${BLUE};`)}">${v.title ? '<!-- TITLE -->' + esc(v.title.toUpperCase()) : ph('YOUR JOB TITLE')}</td>
                     </tr>
                   </table>
                 </td>
