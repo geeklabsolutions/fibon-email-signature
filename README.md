@@ -40,7 +40,14 @@ The signature is built to fit phone screens without media queries (signature edi
 
 ## Images
 
-The signature loads its images from this repository through GitHub Pages, at `https://geeklabsolutions.github.io/fibon-email-signature/images/`:
+The animated and still O load from Fibon's website media library, set in `HOSTED` in `index.html`:
+
+- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif
+- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.png
+
+Keep both in the media library. Deleting or replacing them breaks every signature already in use.
+
+Everything else loads from this repository through GitHub Pages, at `https://geeklabsolutions.github.io/fibon-email-signature/images/`. The copies of the O here are the originals:
 
 - `fibon-signature-o.gif`: the animated O
 - `fibon-signature-o.png`: the still O (the first frame of the animated one)
@@ -49,7 +56,7 @@ The signature loads its images from this repository through GitHub Pages, at `ht
 - `fibon-signature-logo.gif`, `fibon-signature-logo.png`: the full FIBON logo with the O turning, used at the top of this page. The first version of the signature used them, so keep these files too.
 - `fibon-o-icon.png`: the page's browser tab icon, not used in the signature
 
-To load a file from somewhere else instead, such as fibon.co.za's media library, put its address in `HOSTED` in `index.html` (for example `{anim: 'https://fibon.co.za/wp-content/uploads/…/fibon-signature-o.gif'}`). The page then copies signatures with that address.
+To move another file to the website, upload it to the media library and add its address to `HOSTED` in `index.html`, using its key from `FILES` (`mark` for the footer logo). The page then copies signatures with that address.
 
 Keep this repository public and GitHub Pages switched on (Settings > Pages > Deploy from a branch > `main` / root). Renaming, moving or deleting these files breaks every signature already in use.
 

@@ -332,7 +332,7 @@ footer p{margin:0}
           <li>Every link is an <code>href="…"</code> value. Phone links are written <code>tel:+27105903069</code> with no spaces, and email links start with <code>mailto:</code>.</li>
           <li>The notice sits between <code>&lt;!-- NOTICE START --&gt;</code> and <code>&lt;!-- NOTICE END --&gt;</code>, and the image banner between <code>&lt;!-- BANNER START --&gt;</code> and <code>&lt;!-- BANNER END --&gt;</code>. Delete everything between a pair of markers, markers included, to remove it.</li>
           <li>To swap the animated logo for the still one, change <code>fibon-signature-o.gif</code> to <code>fibon-signature-o.png</code>. Or switch to Still on this page and copy again.</li>
-          <li>The O and the Fibon logo load from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
+          <li>The O loads from Fibon’s website (<code>fibon.co.za/wp-content/uploads/2026/12/</code>) and the footer logo from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
         </ul>
         <div class="codehead"><h3 id="code-h">Current HTML code</h3><button class="btn small" type="button" id="copyCode">Copy HTML code</button></div>
         <p class="status" id="status2" role="status" aria-live="polite"></p>
@@ -343,7 +343,7 @@ footer p{margin:0}
 </section>
 </main>
 <footer class="band">
-  <div class="wrap"><p>The signature loads its logo and icons from this page’s images folder on GitHub Pages (geeklabsolutions.github.io/fibon-email-signature/images/). Keep the repository public and GitHub Pages switched on.</p></div>
+  <div class="wrap"><p>The signature loads the O from Fibon’s website media library (fibon.co.za/wp-content/uploads/2026/12/) and the footer logo from this page’s images folder on GitHub Pages. Keep those files in place, the repository public and GitHub Pages switched on.</p></div>
 </footer>
 <div id="copybox" aria-hidden="true"></div>
 <script>
@@ -353,7 +353,10 @@ const LOCAL = 'images/';
 const FILES = {anim: 'fibon-signature-o.gif', still: 'fibon-signature-o.png', mark: 'fibon-wordmark-white.png'};
 // A file hosted somewhere else (for example on fibon.co.za) can replace its GitHub Pages address here,
 // for example {anim: 'https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif'}.
-const HOSTED = {};
+const HOSTED = {
+  anim: 'https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif',
+  still: 'https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.png'
+};
 const SITE = 'https://fibon.co.za/';
 const MAP = 'https://maps.google.com/?q=Thornhill+Office+Park,+94+Bekker+Road,+Vorna+Valley,+Midrand,+1686';
 // Email apps can't download Inter, Fibon's brand font, so the signature lists the closest installed fonts.
