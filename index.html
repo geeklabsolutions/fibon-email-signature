@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fibon email signature</title>
+<link rel="icon" href="images/fibon-o-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE practical tool and install guide for the Fibon team: plain, calm, sentence case, no sales talk (brand guide)
+   IDEA the signature kit that goes out with a Fibon rollout: the live signature, its settings, the steps to put it in
+   PICTURE the live signature at true size inside a white compose window, on Fibon's Carbon Blue
+   COLOUR Carbon Blue #0A2740 ground (the same as the signature panel and logo), deeper #081A2E bands, Energy Green #BFEB85 for actions, Power Blue #55B2C7 for links and focus
+   TYPE Inter throughout (Fibon's brand font): bold headings, regular body
+   LAYOUT laptop: logo and title, settings left (Your details / Banners tabs) beside the sticky compose window, then install tabs, then editing guide in two columns; phone: title, preview, settings, steps */
+:root{color-scheme:dark;--bg:#0a2740;--surface:#081a2e;--hi:#f5f8fa;--text:#c3cdd7;--mute:#91a3b4;--line:#ffffff17;--line2:#ffffff2e;--green:#bfeb85;--green-hi:#d2f3a6;--blue:#55b2c7;--good:#90ca6c;--warn:#ff9f80}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+strong{color:var(--hi);font-weight:600}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{border-bottom:1px solid var(--line);padding-block:clamp(26px,4vw,52px)}
+.top .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3vw,34px)}
+.logo{display:block;width:216px;height:auto}
+.label{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#dbe3ea}
+.label::before{content:"";flex:none;width:18px;height:8px;border-radius:8px;background:var(--green)}
+h1{font:700 clamp(34px,2rem + 2vw,54px)/1.04 Inter,Arial,sans-serif;letter-spacing:-.035em;color:var(--hi);margin:0;text-wrap:balance}
+.lede{margin:12px 0 0;max-width:64ch;text-wrap:pretty}
+.tool{background:var(--surface)}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.compose{background:#fff;color:#0c1927;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -40px #000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:9px 12px 9px 10px;background:#f3f5f7;border-bottom:1px solid #e1e5e9;color:#46525e;font:600 14px/1.4 Inter,Arial,sans-serif}
+#barMode{text-align:right;margin-left:auto}
+.views{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#e3e7eb}
+.vbtn{min-height:32px;padding:6px 13px;border:0;border-radius:999px;background:transparent;color:#46525e;font:600 13px/1 Inter,Arial,sans-serif;cursor:pointer}
+.vbtn:hover{color:#0a2740}
+.vbtn[aria-pressed=true]{background:#0a2740;color:#fff}
+.vbtn:focus-visible{outline:2px solid #268da7;outline-offset:2px}
+.mail{padding:26px clamp(10px,2.4vw,26px) 30px;overflow-x:auto}
+[hidden]{display:none!important}
+.sig,.sig *{box-sizing:content-box}
+.sig img{max-width:none}
+#sig{width:720px}
+.compose.phone .mail{background:#eceff2}
+.compose.phone #sig{box-sizing:border-box;width:375px;max-width:100%;margin:0 auto;padding:18px 12px 22px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #dce1e6}
+@media(max-width:600px){.compose.phone .mail{background:none}.compose.phone #sig{width:auto;padding:0;border-radius:0;box-shadow:none}}
+.actions{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:18px;align-items:center}
+.btn{min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:transparent;color:var(--hi);box-shadow:inset 0 0 0 1px #ffffff6b;font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer;transition:background-color .2s,box-shadow .2s}
+.btn:hover{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffffe6}
+.btn.primary{background:var(--green);color:var(--surface);box-shadow:none}
+.btn.primary:hover{background:var(--green-hi)}
+.btn.small{min-height:44px;padding:10px 18px;font-size:14px}
+.jump{font-weight:600;font-size:15px;color:var(--text);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.jump:hover{color:var(--hi)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.status{flex-basis:100%;min-height:1.6em;margin:0;font-size:15px;color:var(--mute)}
+.status.ok{color:var(--good)}
+.status.bad{color:var(--warn)}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2vw,22px)}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.ftab{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--text);font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ftab:hover{color:var(--hi)}
+.ftab[aria-selected=true]{background:var(--hi);color:var(--surface)}
+.count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--green);color:var(--surface);font:700 12px/20px Inter,Arial,sans-serif;text-align:center}
+.fpanel{padding-top:20px}
+.field{margin-bottom:16px}
+label,.lab{display:block;margin-bottom:6px;font-size:14px;line-height:1.4;font-weight:500;color:#dbe3ea}
+.hint{font-weight:400;font-size:13px;color:var(--mute)}
+p.hint{margin:8px 0 0;line-height:1.5}
+.hint.warn{color:var(--warn)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date]{width:100%;min-height:50px;padding:12px 14px;font:16px/1.3 Inter,Arial,sans-serif;color:var(--hi);background:var(--surface);border:1px solid var(--line2);border-radius:7px;transition:border-color .2s,box-shadow .2s}
+input[type=date]{color-scheme:dark}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+@supports (-webkit-touch-callout:none){input[type=date]{-webkit-appearance:none;appearance:none;display:block}}
+input::placeholder{color:#71859a}
+input:hover{border-color:#ffffff4d}
+input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #55b2c740}
+input:focus-visible{outline:none}
+.seg label{position:relative;margin:0}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-weight:600;font-size:15px;color:var(--text)}
+.seg input:checked+span{background:var(--green);color:var(--surface)}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{margin-bottom:0}
+.check{display:flex;gap:12px;align-items:flex-start;margin:0;cursor:pointer;font-size:16px;font-weight:600;color:var(--hi)}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green);flex:none;cursor:pointer}
+.check .hint{display:block;margin-top:2px;font-size:13px;line-height:1.5}
+.sub{margin:18px 0 0;padding:16px 0 0;border-top:1px dashed var(--line2)}
+.subhead{margin:4px 0 12px;font-size:12px;line-height:1;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.note{margin:-4px 0 16px;font-size:14px;color:var(--warn)}
+.note:empty{display:none}
+.sep{border:0;border-top:1px solid var(--line);margin:22px 0}
+h2.sec{font:700 clamp(26px,1.2rem + 1.4vw,36px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.03em;color:var(--hi);margin:0}
+h3{font:600 18px/1.3 Inter,Arial,sans-serif;color:var(--hi);margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.tab{min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:transparent;color:var(--hi);box-shadow:inset 0 0 0 1px var(--line2);font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.tab:hover{box-shadow:inset 0 0 0 1px #ffffff6b}
+.tab[aria-selected=true]{background:var(--hi);color:var(--surface);box-shadow:none}
+.pane{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.steps{margin:0;padding-left:1.5em}
+.steps li{margin:0 0 12px;padding-left:4px}
+.steps li::marker{color:var(--green);font-weight:600}
+.list{margin:0 0 20px;padding-left:1.2em}
+.list li{margin:0 0 10px}
+.list li::marker{color:var(--green)}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:15px;align-self:start}
+.tool .tip{background:var(--bg)}
+.tip p{margin:0 0 10px}
+.tip p:last-child{margin:0}
+.after{margin:22px 0 0;color:var(--mute)}
+kbd{font:600 13px/1 Inter,Arial,sans-serif;color:var(--hi);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--surface);white-space:nowrap}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--hi);overflow-wrap:anywhere;background:var(--surface);padding:1px 6px;border-radius:6px}
+.tool code{background:var(--bg)}
+.cols{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.codehead h3{margin:0}
+textarea{width:100%;min-height:260px;margin-top:10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--hi);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:14px;white-space:pre;overflow:auto;resize:vertical}
+#copybox{position:fixed;left:-10000px;top:0;width:720px;background:#fff;color:#0c1927;font-family:Arial,Helvetica,sans-serif}
+footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer p{margin:0}
+@media(min-width:900px){.grid{grid-template-columns:minmax(320px,380px) minmax(0,1fr);align-items:start}.form{grid-column:1;grid-row:1}.view{grid-column:2;grid-row:1;position:sticky;top:20px}.pane{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.logo{width:180px}.btn{flex:1 1 auto}.two{grid-template-columns:1fr}.two .field{margin-bottom:16px}.two .field:last-child{margin-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.compose{transition:box-shadow .3s}.compose.flash{box-shadow:0 0 0 4px #bfeb8580,0 30px 70px -40px #000}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <picture>
+      <source srcset="images/fibon-signature-logo.png" media="(prefers-reduced-motion: reduce)">
+      <img class="logo" src="images/fibon-signature-logo.gif" alt="Fibon" width="216" height="59">
+    </picture>
+    <div>
+      <p class="label">Fibon team</p>
+      <h1>Email signature</h1>
+      <p class="lede">Fill in your details, add an office closure or leave notice if you need one, then copy the signature and paste it into your email app. It works in Outlook, Gmail, Apple Mail and on phones.</p>
+    </div>
+  </div>
+</header>
+<main>
+<section class="band tool" aria-label="Signature builder">
+  <div class="wrap grid">
+    <form class="form" id="form" autocomplete="on">
+      <div class="pills" role="tablist" aria-label="Signature settings">
+        <button class="ftab" type="button" role="tab" id="ft-details" aria-controls="fp-details" data-p="fp-details">Your details</button>
+        <button class="ftab" type="button" role="tab" id="ft-banners" aria-controls="fp-banners" data-p="fp-banners">Banners <span class="count" id="bcount" hidden>0</span></button>
+      </div>
+
+      <div class="fpanel" id="fp-details" role="tabpanel" aria-labelledby="ft-details">
+        <div class="field">
+          <span class="lab" id="ver-l">Logo</span>
+          <div class="pills seg" role="radiogroup" aria-labelledby="ver-l">
+            <label><input type="radio" name="ver" id="v-anim" value="anim"><span>Animated</span></label>
+            <label><input type="radio" name="ver" id="v-still" value="still"><span>Still</span></label>
+          </div>
+          <p class="hint">Animated: the Fibon O makes a quarter turn every few seconds. Still: the same logo without movement.</p>
+        </div>
+        <hr class="sep">
+        <div class="field"><label for="f-signoff">Sign-off <span class="hint">leave empty to drop it</span></label><input id="f-signoff" type="text" placeholder="Kind regards"></div>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" autocomplete="name" placeholder="e.g. Thandi Mokoena"></div>
+        <div class="field"><label for="f-title">Job title <span class="hint">optional</span></label><input id="f-title" type="text" autocomplete="organization-title" placeholder="e.g. Project Coordinator"></div>
+        <div class="field"><label for="f-phone">Office number <span class="hint">optional</span></label><input id="f-phone" type="tel" placeholder="010 590 3069"></div>
+        <div class="field"><label for="f-mobile">Mobile <span class="hint">optional</span></label><input id="f-mobile" type="tel" autocomplete="tel" placeholder="082 000 0000"></div>
+        <button class="btn small" type="button" id="reset">Clear my details</button>
+      </div>
+
+      <div class="fpanel" id="fp-banners" role="tabpanel" aria-labelledby="ft-banners" hidden>
+        <label class="check" for="f-notice"><input id="f-notice" type="checkbox"><span>Notice<span class="hint">A Carbon Blue strip under your signature, like the festive notice Fibon sent last year: the office closure dates, or your own leave dates and who to contact.</span></span></label>
+        <div class="sub" id="noticebox" hidden>
+          <div class="field">
+            <span class="lab" id="ntype-l">Type</span>
+            <div class="pills seg" role="radiogroup" aria-labelledby="ntype-l">
+              <label><input type="radio" name="ntype" id="n-office" value="office"><span>Office closure</span></label>
+              <label><input type="radio" name="ntype" id="n-leave" value="leave"><span>I’m on leave</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="f-nhead">Heading <span class="hint">leave empty to drop it</span></label><input id="f-nhead" type="text"></div>
+          <div class="two">
+            <div class="field"><label for="f-nfrom" id="nfrom-l">First day closed</label><input id="f-nfrom" type="date"></div>
+            <div class="field"><label for="f-nto" id="nto-l">Open again on</label><input id="f-nto" type="date"></div>
+          </div>
+          <p class="hint" style="margin:8px 0 16px">Dates are written out in full, like “22&nbsp;December&nbsp;2026”. Leave a date empty to drop it.</p>
+          <p class="note" id="datewarn" role="status" aria-live="polite"></p>
+          <p class="subhead">For anything urgent <span class="hint" style="letter-spacing:0;text-transform:none">optional</span></p>
+          <div class="field"><label for="f-nname">Contact person</label><input id="f-nname" type="text" placeholder="e.g. Thandi Mokoena"></div>
+          <div class="field"><label for="f-nreach">Their email or number</label><input id="f-nreach" type="text" inputmode="email" placeholder="e.g. contactus@fibon.co.za"></div>
+          <div class="field" style="margin-bottom:0"><label for="f-nclose">Closing line <span class="hint">leave empty to drop it</span></label><input id="f-nclose" type="text"></div>
+        </div>
+        <hr class="sep">
+        <label class="check" for="f-banner"><input id="f-banner" type="checkbox"><span>Image banner<span class="hint">A picture under your details, such as a campaign, project or event banner.</span></span></label>
+        <div class="sub" id="bannerbox" hidden>
+          <div class="field"><label for="f-bsrc">Image web address</label><input id="f-bsrc" type="url" inputmode="url" placeholder="https://…/banner.png"><p class="hint" id="bstate">The image must already be online. Open it in your browser and copy the address from the address bar. Best at 1200 × 300&nbsp;px or similar, shown 600&nbsp;px wide.</p></div>
+          <div class="field"><label for="f-blink">Opens this page when clicked <span class="hint">optional</span></label><input id="f-blink" type="url" inputmode="url" placeholder="https://fibon.co.za/"></div>
+          <div class="field" style="margin-bottom:0"><label for="f-balt">Description <span class="hint">shown when images are blocked</span></label><input id="f-balt" type="text" placeholder="e.g. Fibon Water: finance over 10 to 15 years"></div>
+        </div>
+      </div>
+    </form>
+    <div class="view">
+      <div class="compose" id="compose">
+        <div class="bar"><span class="views" role="group" aria-label="Preview size"><button type="button" class="vbtn" id="vDesk" aria-pressed="true">Computer</button><button type="button" class="vbtn" id="vPhone" aria-pressed="false">Phone</button></span><span id="barMode">Preview</span></div>
+        <div class="mail"><div id="sig" class="sig"></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copySig">Copy signature</button>
+        <button class="btn" type="button" id="copyText">Copy text version</button>
+        <button class="jump" type="button" id="toBanners">Add a notice or banner</button>
+        <a class="jump" href="#code-h">HTML code</a>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <p class="label">Step 2</p>
+    <h2 class="sec">Install it in your email app</h2>
+    <p class="lede">Click <strong>Copy signature</strong> first, then follow the steps for the app you use.</p>
+    <div class="tabs" role="tablist" aria-label="Email apps">
+      <button class="tab" type="button" role="tab" id="t-new" aria-controls="p-new" data-p="p-new">Outlook (new) and web</button>
+      <button class="tab" type="button" role="tab" id="t-classic" aria-controls="p-classic" data-p="p-classic">Outlook classic</button>
+      <button class="tab" type="button" role="tab" id="t-mac" aria-controls="p-mac" data-p="p-mac">Outlook for Mac</button>
+      <button class="tab" type="button" role="tab" id="t-gmail" aria-controls="p-gmail" data-p="p-gmail">Gmail</button>
+      <button class="tab" type="button" role="tab" id="t-apple" aria-controls="p-apple" data-p="p-apple">Apple Mail</button>
+      <button class="tab" type="button" role="tab" id="t-phone" aria-controls="p-phone" data-p="p-phone">Phones</button>
+    </div>
+    <div id="p-new" class="pane" role="tabpanel" aria-labelledby="t-new">
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, select <strong>Settings</strong> (the gear icon), then <strong>Account</strong> &gt; <strong>Signatures</strong>. In new Outlook for Windows the first item is called <strong>Accounts</strong>.</li>
+        <li>Open your current signature, or select <strong>New signature</strong> and name it “Fibon”.</li>
+        <li>Delete the old signature image and text, click in the empty box and paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>, or <kbd>⌘</kbd>+<kbd>V</kbd> on a Mac).</li>
+        <li>Choose it as the default for new messages and for replies and forwards, then select <strong>Save</strong>.</li>
+      </ol>
+      <div class="tip"><p><strong>Outlook on the web</strong> (outlook.office.com) uses the same Settings page and steps.</p><p>Also using classic Outlook? Set the signature up there too, because classic Outlook keeps its own signatures.</p></div>
+    </div>
+    <div id="p-classic" class="pane" role="tabpanel" aria-labelledby="t-classic" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, go to <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>Mail</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select your current signature, or select <strong>New</strong>, type “Fibon” and select <strong>OK</strong>.</li>
+        <li>Delete everything in the <strong>Edit signature</strong> box (including the old signature image), click in it and press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+        <li>Under <strong>Choose default signature</strong>, pick it for <strong>New messages</strong> and <strong>Replies/forwards</strong>, then select <strong>OK</strong>.</li>
+      </ol>
+      <div class="tip"><p><strong>Layout looks wrong after pasting?</strong> Paste again using Outlook’s special paste: right-click in the box and choose <strong>Keep Source Formatting</strong>.</p><p><strong>Images show a red X?</strong> Update Office (<strong>File</strong> &gt; <strong>Office Account</strong> &gt; <strong>Update Options</strong> &gt; <strong>Update Now</strong>), then paste the signature again.</p><p><strong>Images arrive as attachments?</strong> Ask IT to set the DWORD <code>Send Pictures With Document</code> to <code>0</code> under <code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Options\Mail</code>, so Outlook links the images instead of attaching them.</p><p>Older versions of classic Outlook show only the first frame of the animated logo. That frame is the full Fibon logo, so it still looks right.</p></div>
+    </div>
+    <div id="p-mac" class="pane" role="tabpanel" aria-labelledby="t-mac" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, go to <strong>Outlook</strong> &gt; <strong>Settings</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Open your current signature, or select <strong>+</strong> to add one and name it “Fibon”.</li>
+        <li>Clear the editing box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>) and select <strong>Save</strong>.</li>
+        <li>Choose it as the default for new messages and for replies and forwards.</li>
+      </ol>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the logo loads and turns, and that the icons and any notice or banner show.</p></div>
+    </div>
+    <div id="p-gmail" class="pane" role="tabpanel" aria-labelledby="t-gmail" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Gmail on a computer, select <strong>Settings</strong> (the gear icon) &gt; <strong>See all settings</strong>.</li>
+        <li>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and select <strong>Create new</strong>. Name it “Fibon”.</li>
+        <li>Click in the signature box and paste (<kbd>Ctrl</kbd>+<kbd>V</kbd> or <kbd>⌘</kbd>+<kbd>V</kbd>).</li>
+        <li>Under <strong>Signature defaults</strong>, choose it for new emails and for replies and forwards.</li>
+        <li>Scroll to the bottom and select <strong>Save Changes</strong>.</li>
+      </ol>
+      <div class="tip"><p>Gmail allows up to 10,000 characters in a signature. This one stays under that even with a notice and a banner, so avoid adding extra text to it.</p></div>
+    </div>
+    <div id="p-apple" class="pane" role="tabpanel" aria-labelledby="t-apple" hidden>
+      <ol class="steps">
+        <li>Open this page in Safari or Chrome on your Mac and click <strong>Copy signature</strong>.</li>
+        <li>In Mail, go to <strong>Mail</strong> &gt; <strong>Settings</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select your account on the left, then select <strong>+</strong> and name the signature “Fibon”.</li>
+        <li>Untick <strong>Always match my default message font</strong>.</li>
+        <li>Click in the right-hand box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>), then choose it under <strong>Choose signature</strong> and close the window.</li>
+      </ol>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the logo loads and turns, and that the icons and any notice or banner show.</p></div>
+    </div>
+    <div id="p-phone" class="pane" role="tabpanel" aria-labelledby="t-phone" hidden>
+      <ol class="steps">
+        <li>Open this page on your phone and tap <strong>Copy text version</strong>.</li>
+        <li>iPhone Mail: <strong>Settings</strong> &gt; <strong>Apps</strong> &gt; <strong>Mail</strong> &gt; <strong>Signature</strong>. Outlook or Gmail app: open the app’s settings, choose your account, then <strong>Signature</strong>.</li>
+        <li>Delete the old text, paste, and go back to save it.</li>
+      </ol>
+      <div class="tip"><p>Phone apps handle simple text signatures best, so they get the text version. It includes your notice if you’ve added one. Emails sent from Outlook, Gmail or Apple Mail on a computer still carry the full signature.</p></div>
+    </div>
+    <p class="after">After installing, send yourself a test email and open it on your computer and your phone.</p>
+  </div>
+</section>
+
+<section class="band tool" id="edit">
+  <div class="wrap">
+    <p class="label">Step 3</p>
+    <h2 class="sec">Change details, logo and banners</h2>
+    <div class="cols">
+      <div>
+        <h3>On this page</h3>
+        <ol class="steps">
+          <li>Type your name, job title and numbers under <a href="#form" data-go="fp-details">Your details</a>. The preview updates as you type, and this browser remembers it.</li>
+          <li>Pick the <strong>Animated</strong> or <strong>Still</strong> logo, click <strong>Copy signature</strong> and install it with the steps above.</li>
+          <li>Office closing, or going on leave? Open <a href="#form" data-go="fp-banners">Banners</a>, tick <strong>Notice</strong>, choose the type, add the dates and who to contact, then copy and paste the signature again.</li>
+          <li>When the office reopens or you’re back, untick <strong>Notice</strong> and paste the signature again.</li>
+        </ol>
+        <h3 style="margin-top:24px">Banners</h3>
+        <ul class="list">
+          <li><strong>Notice:</strong> a Carbon Blue strip with an optional heading, the dates, who to contact for anything urgent and a closing line. <strong>Office closure</strong> reads “Fibon’s offices will be closed from … and will re-open on …”. <strong>I’m on leave</strong> reads “I’m away from … and back on …”. Leave any line empty to drop it.</li>
+          <li><strong>Image banner:</strong> any picture that’s already online, shown up to 600&nbsp;px wide under your details and scaled down to fit on phones. Use a PNG, JPG or GIF, ideally 1200&nbsp;px wide so it’s sharp on good screens, and add a link if it should open a page.</li>
+          <li>You can use both. The notice sits above the image banner.</li>
+        </ul>
+        <h3 style="margin-top:24px">The two logos</h3>
+        <ul class="list">
+          <li><strong>Animated:</strong> the full Fibon logo holds still for three seconds, then the O makes a smooth quarter turn, on a loop.</li>
+          <li><strong>Still:</strong> the same logo without movement.</li>
+        </ul>
+        <h3 style="margin-top:24px">On phones</h3>
+        <ul class="list">
+          <li>The signature fits phone screens: your details move under the logo, and the numbers, notice and banner wrap or shrink to fit. On a computer it stays side by side.</li>
+          <li>Switch the preview between <strong>Computer</strong> and <strong>Phone</strong> to see both.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>In the HTML file</h3>
+        <ul class="list">
+          <li>The sign-off, name, job title, office number and mobile sit straight after the <code>&lt;!-- SIGN-OFF --&gt;</code>, <code>&lt;!-- NAME --&gt;</code>, <code>&lt;!-- TITLE --&gt;</code>, <code>&lt;!-- PHONE --&gt;</code> and <code>&lt;!-- MOBILE --&gt;</code> markers. A line left empty on this page is left out of the file. The name is written in capitals, as in the signature.</li>
+          <li>Every link is an <code>href="…"</code> value. Phone links are written <code>tel:+27105903069</code> with no spaces, and email links start with <code>mailto:</code>.</li>
+          <li>The notice sits between <code>&lt;!-- NOTICE START --&gt;</code> and <code>&lt;!-- NOTICE END --&gt;</code>, and the image banner between <code>&lt;!-- BANNER START --&gt;</code> and <code>&lt;!-- BANNER END --&gt;</code>. Delete everything between a pair of markers, markers included, to remove it.</li>
+          <li>To swap the animated logo for the still one, change <code>fibon-signature-logo.gif</code> to <code>fibon-signature-logo.png</code>. Or switch to Still on this page and copy again.</li>
+          <li>The logo and icons load from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
+        </ul>
+        <div class="codehead"><h3 id="code-h">Current HTML code</h3><button class="btn small" type="button" id="copyCode">Copy HTML code</button></div>
+        <p class="status" id="status2" role="status" aria-live="polite"></p>
+        <textarea id="code" readonly spellcheck="false" aria-labelledby="code-h"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap"><p>The signature loads its logo and icons from this page’s images folder on GitHub Pages (geeklabsolutions.github.io/fibon-email-signature/images/). Keep the repository public and GitHub Pages switched on.</p></div>
+</footer>
+<div id="copybox" aria-hidden="true"></div>
+<script>
+{
+const PROD = 'https://geeklabsolutions.github.io/fibon-email-signature/images/';
+const LOCAL = 'images/';
+const FILES = {anim: 'fibon-signature-logo.gif', still: 'fibon-signature-logo.png', phone: 'icon-phone.png', web: 'icon-web.png', pin: 'icon-location.png'};
+const SITE = 'https://fibon.co.za/';
+const MAP = 'https://maps.google.com/?q=Thornhill+Office+Park,+94+Bekker+Road,+Vorna+Valley,+Midrand,+1686';
+const F = 'Arial,Helvetica,sans-serif';
+const NAVY = '#0A2740', BLUE = '#55B2C7', GREEN = '#BFEB85', INK = '#0C1927', GREY = '#5B6666';
+const LOGO = {w: 216, h: 59, top: 40};
+const DISCLAIMER = 'This email message and any attached files are confidential and may be legally privileged. It is intended solely for the addressee. Except as specifically agreed in writing by Fibon Group (Pty) Ltd., Fibon Renewable Energy (Pty) Ltd., and/or its subsidiaries or affiliates, this content shall not be copied, reproduced, distributed, or disclosed to any other party whatsoever. Unless you are the intended recipient, any use, copying, or disclosure of the information is prohibited and may be unlawful. If you have received this message in error, please advise the sender and delete the message and its attachments.';
+const NOTICE_TEXT = {
+  office: {head: '', close: 'We wish you a wonderful festive season and look forward to assisting you in the new year.', from: 'First day closed', to: 'Open again on', warn: 'The “open again” date is on or before the first day closed.', example: 'e.g. Our offices are closed over the festive season'},
+  leave: {head: 'I’m on leave over the festive season', close: 'Wishing you a safe and happy festive season.', from: 'First day away', to: 'Back at work on', warn: 'Your “back at work” date is on or before your first day away.', example: 'I’m on leave over the festive season'}
+};
+const DETAILS = {signoff: 'Kind regards', name: '', title: '', phone: '010 590 3069', mobile: ''};
+const BANNERS = {nhead: '', nfrom: '', nto: '', nname: '', nreach: '', nclose: NOTICE_TEXT.office.close, bsrc: '', blink: '', balt: ''};
+const DEF = Object.assign({}, DETAILS, BANNERS);
+const KEYS = Object.keys(DEF);
+const FLAGS = ['notice', 'banner'];
+const STORE = 'fibon-signature';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nb = s => esc(s).replace(/ /g, '&nbsp;');
+const okUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u);
+const isMail = s => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s);
+const isPhone = s => /^\+?[\d\s()-]{6,}$/.test(s) && (s.match(/\d/g) || []).length >= 6;
+const tel = p => { const d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return '+' + d.slice(1).replace(/\+/g, ''); if (d.startsWith('0')) return '+27' + d.slice(1); return d; };
+const longDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return ''; const d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? '' : d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+const local = k => LOCAL + FILES[k];
+const prod = k => PROD + FILES[k];
+const css = (pad, size, lh, rest) => `padding:${pad};font-family:${F};font-size:${size}px;line-height:${lh}px;mso-line-height-rule:exactly;${rest}`;
+let banner = {url: '', w: 0, h: 0, state: 'idle'};
+
+function noticeLines(v) {
+  const L = [];
+  const from = longDate(v.nfrom), to = longDate(v.nto);
+  if (v.office) {
+    if (from && to) L.push([['Fibon’s offices will be closed from '], [from, 'b'], [' and will re-open on '], [to, 'b'], ['.']]);
+    else if (from) L.push([['Fibon’s offices will be closed from '], [from, 'b'], ['.']]);
+    else if (to) L.push([['Fibon’s offices will re-open on '], [to, 'b'], ['.']]);
+  } else {
+    if (from && to) L.push([['I’m away from '], [from, 'b'], [' and back on '], [to, 'b'], ['.']]);
+    else if (from) L.push([['I’m away from '], [from, 'b'], ['.']]);
+    else if (to) L.push([['I’ll be back on '], [to, 'b'], ['.']]);
+  }
+  const n = v.nname, r = v.nreach;
+  if (n || r) {
+    const link = !r ? null : isMail(r) ? [r, 'mailto:' + r] : isPhone(r) ? [r, 'tel:' + tel(r)] : [r];
+    const how = r && isMail(r) ? ' at ' : ' on ';
+    if (n && r) L.push([['For anything urgent, please contact ' + n + how], link, ['.']]);
+    else if (n) L.push([['For anything urgent, please contact ' + n + '.']]);
+    else L.push([[isMail(r) ? 'For anything urgent, please email ' : 'For anything urgent, please call '], link, ['.']]);
+  }
+  return L;
+}
+function segHTML(seg) {
+  return seg.map(([t, x]) => !x ? esc(t) : x === 'b' ? `<b style="color:#FFFFFF;">${nb(t)}</b>` : `<a href="${esc(x)}" style="color:#FFFFFF;text-decoration:underline;">${x.startsWith('tel:') ? nb(t) : esc(t)}</a>`).join('');
+}
+function NOTICE(v) {
+  const lines = noticeLines(v);
+  const rows = [];
+  if (v.nhead) rows.push(`<p style="margin:0;${css('0', 15, 21, `font-weight:bold;color:${GREEN};`)}">${esc(v.nhead)}</p>`);
+  for (const l of lines) rows.push(`<p style="margin:${rows.length ? 5 : 0}px 0 0;${css('0', 13, 20, 'color:#FFFFFF;')}">${segHTML(l)}</p>`);
+  if (v.nclose) rows.push(`<p style="margin:${rows.length ? 5 : 0}px 0 0;${css('0', 13, 20, 'color:#FFFFFF;')}">${esc(v.nclose)}</p>`);
+  if (!rows.length) return '';
+  return `
+  <!-- NOTICE START -->
+  <tr>
+    <td style="padding:10px 0 0 0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" bgcolor="${NAVY}" style="width:100%;max-width:600px;border-collapse:collapse;background-color:${NAVY};">
+        <tr>
+          <td align="center" bgcolor="${NAVY}" style="padding:15px 18px 16px;background-color:${NAVY};text-align:center;font-family:${F};">
+            ${rows.join('\n            ')}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- NOTICE END -->`;
+}
+function BANNER(v) {
+  const img = `<img src="${esc(v.bsrc)}" width="${v.bw}" height="${v.bh}" alt="${esc(v.balt || 'Fibon')}" style="display:block;width:100%;max-width:${v.bw}px;height:auto;border:0;font-family:${F};font-size:14px;line-height:20px;font-weight:bold;color:${INK};">`;
+  return `
+  <!-- BANNER START -->
+  <tr>
+    <td style="padding:10px 0 0 0;">
+      ${v.blink ? `<a href="${esc(v.blink)}" style="text-decoration:none;">${img}</a>` : img}
+    </td>
+  </tr>
+  <!-- BANNER END -->`;
+}
+const SIG = (v, img) => {
+  const nums = [];
+  if (v.phone) nums.push(`<!-- PHONE --><a href="tel:${esc(tel(v.phone))}" style="color:#FFFFFF;text-decoration:none;">${nb(v.phone)}</a>`);
+  if (v.mobile) nums.push(`<!-- MOBILE --><a href="tel:${esc(tel(v.mobile))}" style="color:#FFFFFF;text-decoration:none;">${nb(v.mobile)}</a>`);
+  // Each number stays whole; on narrow screens the line breaks at the divider, never inside a number.
+  const phoneLine = nums.map((n, i) => i ? `&nbsp;<span style="color:${BLUE};">|</span> <span style="white-space:nowrap;">${n}</span>` : `<span style="white-space:nowrap;">${n}</span>`).join('');
+  const row = (k, html, gap) => `
+                          <tr>
+                            <td width="26" valign="top" style="width:26px;padding:${gap + 3}px 0 0 0;vertical-align:top;"><img src="${img(k)}" width="16" height="16" alt="" style="display:block;width:16px;height:16px;border:0;"></td>
+                            <td valign="top" style="${css(gap + 'px 0 0 0', 14, 22, 'letter-spacing:0.3px;color:#FFFFFF;vertical-align:top;')}">${html}</td>
+                          </tr>`;
+  const rows = [];
+  if (phoneLine) rows.push(row('phone', phoneLine, 0));
+  rows.push(row('web', `<a href="${SITE}" style="color:#FFFFFF;text-decoration:none;">www.fibon.co.za</a>`, rows.length ? 8 : 0));
+  rows.push(row('pin', `<a href="${MAP}" style="color:#FFFFFF;text-decoration:none;">Thornhill Office Park<br>Johannesburg, South Africa</a>`, 8));
+  const notice = v.noticeOn ? NOTICE(v) : '';
+  const ban = v.bannerOn ? BANNER(v) : '';
+  return `<table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:${F};">${v.signoff ? `
+  <!-- SIGN-OFF -->
+  <tr>
+    <td style="${css('0 0 16px 0', 15, 20, `color:${INK};`)}">${esc(v.signoff)}</td>
+  </tr>` : ''}
+  <tr>
+    <td style="padding:0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" bgcolor="${NAVY}" style="width:100%;max-width:600px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:${NAVY};">
+        <tr>
+          <td bgcolor="${NAVY}" style="padding:20px 12px 22px 24px;background-color:${NAVY};">
+            <!-- The logo and the details are two left-aligned tables: side by side on a computer, the details drop under the logo on a phone. -->
+            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+              <tr>
+                <td valign="top" style="width:${LOGO.w}px;padding:${LOGO.top}px 28px 22px 0;vertical-align:top;">
+                  <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.anim ? 'anim' : 'still')}" width="${LOGO.w}" height="${LOGO.h}" alt="Fibon" style="display:block;width:${LOGO.w}px;min-width:${LOGO.w}px;height:${LOGO.h}px;border:0;font-family:${F};font-size:26px;line-height:${LOGO.h}px;font-weight:bold;color:#FFFFFF;"></a>
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="300" style="width:100%;max-width:300px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+              <tr>
+                <td valign="top" style="padding:1px 0 2px 22px;border-left:1px solid #FFFFFF;vertical-align:top;">
+                  <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                    <!-- NAME -->
+                    <tr><td style="${css('0', 20, 26, 'font-weight:bold;letter-spacing:0.5px;color:#FFFFFF;')}">${esc(v.name.toUpperCase())}</td></tr>${v.title ? `
+                    <!-- TITLE -->
+                    <tr><td style="${css('4px 0 0 0', 15, 21, `font-weight:bold;color:${BLUE};`)}">${esc(v.title)}</td></tr>` : ''}
+                    <tr>
+                      <td style="padding:12px 0 0 0;">
+                        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows.join('')}
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>${notice}${ban}
+  <tr>
+    <td style="padding:14px 0 0 0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" style="width:100%;max-width:600px;border-collapse:collapse;">
+        <tr><td style="${css('0', 11, 16, `color:${GREY};`)}">${DISCLAIMER}</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+};
+function values() {
+  const v = {};
+  for (const k of KEYS) v[k] = ($('f-' + k).value || '').trim();
+  v.missingName = !v.name;
+  if (!v.name) v.name = 'Your Name';
+  v.anim = $('v-anim').checked;
+  v.office = $('n-office').checked;
+  v.notice = $('f-notice').checked;
+  v.banner = $('f-banner').checked;
+  v.noticeOn = v.notice && !!(v.nhead || v.nclose || noticeLines(v).length);
+  v.bannerOn = v.banner && banner.state === 'ok' && banner.url === v.bsrc;
+  if (v.bannerOn) { v.bw = Math.min(600, banner.w); v.bh = Math.max(1, Math.round(banner.h * v.bw / banner.w)); }
+  if (!okUrl(v.blink)) v.blink = '';
+  return v;
+}
+function docHTML(v) {
+  const notes = ['Change the text after the SIGN-OFF, NAME, TITLE, PHONE and MOBILE markers.'];
+  if (v.anim) notes.push('For the still logo, change fibon-signature-logo.gif to fibon-signature-logo.png.');
+  if (v.noticeOn) notes.push('To remove the notice, delete everything from NOTICE START to NOTICE END.');
+  if (v.bannerOn) notes.push('To remove the banner, delete everything from BANNER START to BANNER END.');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Fibon email signature</title>\n</head>\n<body style="margin:0;padding:24px;background-color:#ffffff;">\n<!-- Fibon email signature (' + (v.anim ? 'animated' : 'still') + ' logo). ' + notes.join(' ') + ' -->\n' + SIG(v, prod) + '\n</body>\n</html>\n';
+}
+function plain(v) {
+  const L = [];
+  if (v.signoff) L.push(v.signoff, '');
+  L.push(v.name, (v.title ? v.title + ' | ' : '') + 'Fibon');
+  if (v.phone) L.push('T ' + v.phone);
+  if (v.mobile) L.push('M ' + v.mobile);
+  L.push('W www.fibon.co.za', 'Thornhill Office Park, Johannesburg, South Africa');
+  if (v.noticeOn) {
+    L.push('');
+    if (v.nhead) L.push(v.nhead);
+    for (const l of noticeLines(v)) L.push(l.map(s => s[0]).join(''));
+    if (v.nclose) L.push(v.nclose);
+  }
+  return L.join('\n');
+}
+// The preview lays the signature out at a computer width (720px) or a phone width (up to 375px),
+// then scales it down only if the window is narrower than that.
+let lastWidth = 0;
+function fit(force) {
+  const box = $('sig'), mail = box.parentElement;
+  const w = mail.clientWidth;
+  if (!force && w === lastWidth) return;
+  lastWidth = w;
+  box.style.zoom = '1';
+  const cs = getComputedStyle(mail);
+  const avail = w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const need = box.offsetWidth;
+  box.style.zoom = need > avail && avail > 0 ? String(Math.max(0.3, avail / need)) : '1';
+}
+new ResizeObserver(() => fit(false)).observe($('sig').parentElement);
+function setView(phone) {
+  $('compose').classList.toggle('phone', phone);
+  $('vDesk').setAttribute('aria-pressed', String(!phone));
+  $('vPhone').setAttribute('aria-pressed', String(phone));
+  fit(true);
+}
+$('vDesk').addEventListener('click', () => setView(false));
+$('vPhone').addEventListener('click', () => setView(true));
+function bannerNote(v) {
+  const el = $('bstate');
+  let msg = 'The image must already be online. Open it in your browser and copy the address from the address bar. Best at 1200 × 300 px or similar, shown 600 px wide.', warn = false;
+  const mine = v.bsrc && banner.url === v.bsrc;
+  if (v.bsrc && !okUrl(v.bsrc)) { msg = 'Paste a web address that starts with https://'; warn = true; }
+  else if (mine && banner.state === 'loading') msg = 'Loading the image…';
+  else if (mine && banner.state === 'error') { msg = 'This image didn’t load, so it’s left out. Check that the address opens the image on its own in a browser.'; warn = true; }
+  else if (mine && banner.state === 'ok') {
+    const w = Math.min(600, banner.w), h = Math.max(1, Math.round(banner.h * w / banner.w));
+    msg = 'Image loaded: ' + banner.w + ' × ' + banner.h + ' px, shown at ' + w + ' × ' + h + ' px.' + (banner.w < 1200 ? ' A 1200 px wide image looks sharper on good screens.' : '');
+  }
+  el.textContent = msg;
+  el.className = warn ? 'hint warn' : 'hint';
+}
+function probe() {
+  const url = ($('f-bsrc').value || '').trim();
+  if (!url || !okUrl(url)) { banner = {url: '', w: 0, h: 0, state: 'idle'}; render(); return; }
+  if (banner.url === url && banner.state !== 'error' && banner.state !== 'idle' && !banner.recheck) return;
+  const keep = banner.url === url && banner.state === 'ok' ? {w: banner.w, h: banner.h} : null;
+  banner = keep ? {url, w: keep.w, h: keep.h, state: 'ok'} : {url, w: 0, h: 0, state: 'loading'};
+  const im = new Image();
+  im.onload = () => { if (banner.url !== url) return; banner = {url, w: im.naturalWidth, h: im.naturalHeight, state: im.naturalWidth ? 'ok' : 'error'}; render(); };
+  im.onerror = () => { if (banner.url !== url) return; banner = {url, w: 0, h: 0, state: 'error'}; render(); };
+  im.src = url;
+  render();
+}
+function noticeType(fromUser) {
+  const office = $('n-office').checked;
+  const t = NOTICE_TEXT[office ? 'office' : 'leave'], o = NOTICE_TEXT[office ? 'leave' : 'office'];
+  $('nfrom-l').textContent = t.from;
+  $('nto-l').textContent = t.to;
+  $('f-nhead').placeholder = t.example;
+  $('f-nclose').placeholder = t.close;
+  if (fromUser) {
+    // Swap in the other type's wording, unless the heading or closing line has been changed by hand.
+    if ($('f-nhead').value.trim() === o.head) $('f-nhead').value = t.head;
+    if ($('f-nclose').value.trim() === o.close) $('f-nclose').value = t.close;
+  }
+}
+function render() {
+  const v = values();
+  const box = $('sig');
+  const old = [...box.querySelectorAll('img')];
+  box.innerHTML = SIG(v, local);
+  for (const n of box.querySelectorAll('img')) {
+    const i = old.findIndex(o => o.outerHTML === n.outerHTML);
+    if (i > -1) { n.replaceWith(old[i]); old.splice(i, 1); }
+  }
+  fit(true);
+  $('code').value = docHTML(v);
+  $('noticebox').hidden = !v.notice;
+  $('bannerbox').hidden = !v.banner;
+  const on = (v.notice ? 1 : 0) + (v.banner ? 1 : 0);
+  $('bcount').hidden = !on;
+  $('bcount').textContent = on;
+  $('ft-banners').setAttribute('aria-label', 'Banners' + (on ? ', ' + on + ' on' : ''));
+  $('barMode').textContent = 'Preview · ' + (v.anim ? 'Animated' : 'Still') + ' logo' + (v.noticeOn ? ' · ' + (v.office ? 'Office closure' : 'Leave notice') : '') + (v.bannerOn ? ' · Banner' : '');
+  $('datewarn').textContent = v.notice && v.nfrom && v.nto && v.nto <= v.nfrom ? NOTICE_TEXT[v.office ? 'office' : 'leave'].warn : '';
+  bannerNote(v);
+  try {
+    const s = {};
+    for (const k of KEYS) s[k] = $('f-' + k).value;
+    for (const f of FLAGS) s[f] = $('f-' + f).checked;
+    s.ver = v.anim ? 'anim' : 'still';
+    s.ntype = v.office ? 'office' : 'leave';
+    if (banner.state === 'ok') { s.bu = banner.url; s.bw = banner.w; s.bh = banner.h; }
+    localStorage.setItem(STORE, JSON.stringify(s));
+  } catch (e) {}
+}
+function fill(s, keys) {
+  for (const k of keys) $('f-' + k).value = s && typeof s[k] === 'string' ? s[k] : DEF[k];
+}
+const timers = {};
+function say(id, msg, kind) {
+  const el = $(id);
+  el.textContent = msg;
+  el.className = 'status' + (kind ? ' ' + kind : '');
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => { el.textContent = ''; el.className = 'status'; }, 10000);
+}
+async function copyRich(html, text) {
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([text], {type: 'text/plain'})})]);
+      return true;
+    }
+  } catch (e) {}
+  const box = $('copybox');
+  box.innerHTML = html;
+  const range = document.createRange();
+  range.selectNodeContents(box);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  box.innerHTML = '';
+  return ok;
+}
+async function copyPlain(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-10000px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+$('sig').addEventListener('copy', e => {
+  if (!e.clipboardData) return;
+  const v = values();
+  e.clipboardData.setData('text/html', SIG(v, prod));
+  e.clipboardData.setData('text/plain', plain(v));
+  e.preventDefault();
+});
+function tabset(sel, after) {
+  const tabs = [...document.querySelectorAll(sel)];
+  const show = id => {
+    for (const b of tabs) {
+      const on = b.dataset.p === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      $(b.dataset.p).hidden = !on;
+    }
+    if (after) after(id);
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => show(b.dataset.p));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(n.dataset.p);
+      n.focus();
+    });
+  });
+  return show;
+}
+const showForm = tabset('.ftab');
+const showApp = tabset('.tab');
+function goForm(id) {
+  showForm(id);
+  const f = $('form');
+  const r = f.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * 0.6) f.scrollIntoView({block: 'start'});
+  (id === 'fp-banners' ? $('f-notice') : $('f-name')).focus({preventScroll: true});
+}
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+fill(saved, KEYS);
+for (const f of FLAGS) $('f-' + f).checked = !!(saved && saved[f]);
+$(saved && saved.ver === 'still' ? 'v-still' : 'v-anim').checked = true;
+$(saved && saved.ntype === 'leave' ? 'n-leave' : 'n-office').checked = true;
+noticeType(false);
+if (saved && saved.bu && saved.bu === (saved.bsrc || '').trim() && saved.bw > 0) banner = {url: saved.bu, w: saved.bw, h: saved.bh, state: 'ok', recheck: true};
+showForm('fp-details');
+showApp('p-new');
+render();
+setView(matchMedia('(max-width: 600px)').matches);
+if ($('f-bsrc').value.trim()) probe();
+let pending, probing;
+$('form').addEventListener('input', e => {
+  clearTimeout(pending);
+  pending = setTimeout(render, 150);
+  if (e.target.id === 'f-bsrc') { clearTimeout(probing); probing = setTimeout(probe, 500); }
+});
+$('form').addEventListener('change', e => {
+  if (e.target.name === 'ntype') noticeType(true);
+  if (e.target.id === 'f-bsrc') probe();
+  render();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { fill(null, Object.keys(DETAILS)); render(); say('status', 'Details cleared. Your banners are unchanged.', 'ok'); $('f-name').focus(); });
+$('toBanners').addEventListener('click', () => goForm('fp-banners'));
+for (const a of document.querySelectorAll('[data-go]')) a.addEventListener('click', e => { e.preventDefault(); goForm(a.dataset.go); });
+$('copySig').addEventListener('click', async () => {
+  const v = values();
+  if (v.missingName) { say('status', 'Add your name first.', 'bad'); showForm('fp-details'); $('f-name').focus(); return; }
+  if (v.banner && !v.bannerOn) { say('status', 'Nothing copied yet: your image banner hasn’t loaded. Check the image address in Banners, or untick Image banner.', 'bad'); showForm('fp-banners'); return; }
+  const ok = await copyRich(SIG(v, prod), plain(v));
+  const extra = (v.noticeOn ? ', ' + (v.office ? 'office closure notice' : 'leave notice') : '') + (v.bannerOn ? ', banner' : '');
+  say('status', ok ? 'Signature copied (' + (v.anim ? 'animated' : 'still') + ' logo' + extra + '). Paste it into your email app’s signature box with Ctrl+V or ⌘V.' : 'Your browser blocked copying. Open this page in Chrome, Edge or Safari and try again.', ok ? 'ok' : 'bad');
+  const c = $('compose'); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 700);
+});
+$('copyText').addEventListener('click', async () => {
+  const v = values();
+  if (v.missingName) { say('status', 'Add your name first.', 'bad'); showForm('fp-details'); $('f-name').focus(); return; }
+  const ok = await copyPlain(plain(v));
+  say('status', ok ? 'Text version copied, ready for a phone app.' : 'Copying was blocked. Try again in Chrome, Edge or Safari.', ok ? 'ok' : 'bad');
+});
+$('copyCode').addEventListener('click', async () => {
+  const ok = await copyPlain($('code').value);
+  say('status2', ok ? 'HTML code copied.' : 'Copying was blocked. Click in the code box, select all and copy.', ok ? 'ok' : 'bad');
+});
+}
+</script>
+</body>
+</html>

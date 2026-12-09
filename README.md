@@ -1,0 +1,61 @@
+# Fibon email signature
+
+A page for the Fibon team to build, copy and install their email signature, with an optional office closure or leave notice and image banner.
+
+Live page: https://geeklabsolutions.github.io/fibon-email-signature/
+
+- `index.html`: the signature builder. Under **Your details**, pick the Animated or Still logo and fill in sign-off, name, job title and numbers. Under **Banners**, add a notice (the office closure, or your own leave, with dates and who to contact) and/or an image banner. Then copy the signature and follow the install steps for Outlook, Gmail, Apple Mail or phones.
+- `signature.html`: the signature with placeholder details (animated logo, no banners) as a standalone HTML file.
+- `images/`: the logo, the contact icons and the page's tab icon.
+
+## The design
+
+The signature rebuilds, in HTML, the image signature Fibon has been sending (Canva design "Fibon Team Email Signatures"), following the Fibon 2024 brand guideline:
+
+- A Carbon Blue `#0A2740` panel: the logo on the left, a white divider, the name in white capitals, the job title in Power Blue `#55B2C7`, and phone, website and address with Power Blue icons.
+- The full FIBON logo rather than the O on its own: the brand guide allows the O as a stand-alone element only once the full logo has been introduced.
+- Fibon's own disclaimer under the panel, unchanged, in Trading Grey `#5B6666`.
+- Arial for the text. Email apps don't carry Inter, the brand font, and classic Outlook can fall back to Times New Roman when the first font isn't installed. The page itself uses Inter.
+- The website shows www.fibon.co.za and links straight to https://fibon.co.za/ (the www address redirects there). The address links to Thornhill Office Park, 94 Bekker Road, Vorna Valley, Midrand, as listed on fibon.co.za.
+
+## The animated logo
+
+`fibon-signature-logo.gif` (432 × 118 px, shown at 216 × 59 px, about 95 KB) is built from the SVG logo on fibon.co.za. The logo holds still for 3 seconds, then the O makes an eased quarter turn (0.88 s) clockwise and lands back on the same frame, on a loop.
+
+- The O's outline repeats every quarter turn but its shading only repeats after a full turn, so the shading cross-fades while the O turns. The last frame matches the first and the loop has no jump.
+- The first frame is the complete logo, so email apps that show only the first frame (older classic Outlook) still show the right logo.
+- `fibon-signature-logo.png` is that first frame, for the Still option.
+- Both images include the Carbon Blue background, so they blend into the panel and keep their own background in dark mode.
+
+## On phones
+
+The signature is built to fit phone screens without media queries (signature editors strip them):
+
+- The logo and the details are two `align="left"` tables. On a computer they sit side by side, as in Fibon's image signature. On a phone the details drop under the logo, with the white divider running down their left side.
+- The details are at most 300 px wide (`width="300"` kept for Outlook), so long names and job titles wrap inside the panel instead of pushing the details under the logo on a computer.
+- The phone line breaks at the divider between the office and mobile numbers, never inside a number. The panel, notice, image banner and disclaimer shrink to fit (`width:100%; max-width:600px`, with `width="600"` kept for Outlook).
+- On the page, the preview has a **Computer / Phone** switch.
+
+## Images
+
+The signature loads its images from this repository through GitHub Pages, at `https://geeklabsolutions.github.io/fibon-email-signature/images/`:
+
+- `fibon-signature-logo.gif`: animated logo
+- `fibon-signature-logo.png`: still logo (the first frame of the animated one)
+- `icon-phone.png`, `icon-web.png`, `icon-location.png`: the contact icons in Power Blue, 64 px shown at 16 px (Material Icons shapes, Apache License 2.0)
+- `fibon-o-icon.png`: the page's browser tab icon, not used in the signature
+
+Keep this repository public and GitHub Pages switched on (Settings > Pages > Deploy from a branch > `main` / root). Renaming, moving or deleting these files breaks every signature already in use.
+
+## Banners
+
+- **Notice:** an HTML strip in Carbon Blue, like the festive closure image Fibon sent in December 2025, so each person can set the dates and wording. **Office closure** reads "Fibon's offices will be closed from … and will re-open on …", with the closing line "We wish you a wonderful festive season and look forward to assisting you in the new year." **I'm on leave** reads "I'm away from … and back on …". Both can add who to contact for anything urgent and an optional heading in Energy Green. No image needed.
+- **Image banner:** staff paste the web address of an image that's already online (https only). The page reads its size and shows it up to 600 px wide. To offer a banner to everyone, add the image to `images/` and share its address, for example `https://geeklabsolutions.github.io/fibon-email-signature/images/your-banner.png`.
+
+## Editing
+
+- **On the page:** change the details or banners, then copy again. Each browser remembers what was typed. **Clear my details** puts back the defaults (sign-off "Kind regards" and the office number 010 590 3069) and leaves the banners alone.
+- **In `signature.html`:** the sign-off, name, job title, office number and mobile sit straight after the `<!-- SIGN-OFF -->`, `<!-- NAME -->`, `<!-- TITLE -->`, `<!-- PHONE -->` and `<!-- MOBILE -->` markers. Lines left empty on the page are left out of the file. Every link is an `href` value. Phone links are written `tel:+27105903069`, with no spaces.
+- **Notice and banner:** they sit between `<!-- NOTICE START -->` / `<!-- NOTICE END -->` and `<!-- BANNER START -->` / `<!-- BANNER END -->`. Delete a block, markers included, to remove it.
+- **Still logo:** switch to Still on the page and copy again, or in `signature.html` change `fibon-signature-logo.gif` to `fibon-signature-logo.png`.
+- **Company details** (website, map link, disclaimer and colours) are set in `index.html`: `SITE`, `MAP`, `DISCLAIMER`, the colour constants and the `SIG` template. The defaults are in `DETAILS`, and the notice wording in `NOTICE_TEXT`.
