@@ -40,25 +40,23 @@ The signature is built to fit phone screens without media queries (signature edi
 
 ## Images
 
-The animated and still O load from Fibon's website media library, set in `HOSTED` in `index.html`:
+The signature loads all its images from Fibon's website media library, set in `HOSTED` in `index.html`:
 
-- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif
-- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.png
+- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif: the animated O
+- https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.png: the still O (the first frame of the animated one)
+- https://fibon.co.za/wp-content/uploads/2026/12/fibon-wordmark-white.png: the full FIBON logo with white letters for the footer, 192 × 52 px shown at 96 × 26 px
 
-Keep both in the media library. Deleting or replacing them breaks every signature already in use.
+Keep these in the media library. Deleting or replacing them breaks every signature already in use. Nothing in a copied signature loads from GitHub, so signatures keep working even if this page goes offline.
 
-Everything else loads from this repository through GitHub Pages, at `https://geeklabsolutions.github.io/fibon-email-signature/images/`. The copies of the O here are the originals:
+The `images/` folder here holds the originals of those three files, plus files only this page uses or that earlier versions used:
 
-- `fibon-signature-o.gif`: the animated O
-- `fibon-signature-o.png`: the still O (the first frame of the animated one)
-- `fibon-wordmark-white.png`: the full FIBON logo with white letters for the footer, 192 × 52 px shown at 96 × 26 px
-- `icon-phone.png`, `icon-web.png`, `icon-location.png`: contact icons from the first version of the signature (Material Icons shapes, Apache License 2.0). The current design doesn't use them, but keep them for any signature already installed.
-- `fibon-signature-logo.gif`, `fibon-signature-logo.png`: the full FIBON logo with the O turning, used at the top of this page. The first version of the signature used them, so keep these files too.
-- `fibon-o-icon.png`: the page's browser tab icon, not used in the signature
+- `fibon-signature-logo.gif`, `fibon-signature-logo.png`: the full FIBON logo with the O turning, used at the top of this page
+- `fibon-o-icon.png`: the page's browser tab icon
+- `icon-phone.png`, `icon-web.png`, `icon-location.png`: contact icons from the first version of the signature (Material Icons shapes, Apache License 2.0), not used now
 
-To move another file to the website, upload it to the media library and add its address to `HOSTED` in `index.html`, using its key from `FILES` (`mark` for the footer logo). The page then copies signatures with that address.
+To change a hosted file, upload the new one to the media library under a new name and update its address in `HOSTED`, so signatures already installed keep the old file.
 
-Keep this repository public and GitHub Pages switched on (Settings > Pages > Deploy from a branch > `main` / root). Renaming, moving or deleting these files breaks every signature already in use.
+Keep this repository public and GitHub Pages switched on (Settings > Pages > Deploy from a branch > `main` / root) so the team can keep using the page.
 
 ## Banners
 
