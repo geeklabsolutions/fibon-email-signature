@@ -161,7 +161,7 @@ footer p{margin:0}
             <label><input type="radio" name="ver" id="v-anim" value="anim"><span>Animated</span></label>
             <label><input type="radio" name="ver" id="v-still" value="still"><span>Still</span></label>
           </div>
-          <p class="hint">Animated: the Fibon O makes a quarter turn every few seconds. Still: the same logo without movement.</p>
+          <p class="hint">Animated: the Fibon O makes a quarter turn every two seconds, on a loop. Still: the same O without movement.</p>
         </div>
         <hr class="sep">
         <div class="field"><label for="f-signoff">Sign-off <span class="hint">leave empty to drop it</span></label><input id="f-signoff" type="text" placeholder="Kind regards"></div>
@@ -250,7 +250,7 @@ footer p{margin:0}
         <li>Delete everything in the <strong>Edit signature</strong> box (including the old signature image), click in it and press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
         <li>Under <strong>Choose default signature</strong>, pick it for <strong>New messages</strong> and <strong>Replies/forwards</strong>, then select <strong>OK</strong>.</li>
       </ol>
-      <div class="tip"><p><strong>Layout looks wrong after pasting?</strong> Paste again using Outlook’s special paste: right-click in the box and choose <strong>Keep Source Formatting</strong>.</p><p><strong>Images show a red X?</strong> Update Office (<strong>File</strong> &gt; <strong>Office Account</strong> &gt; <strong>Update Options</strong> &gt; <strong>Update Now</strong>), then paste the signature again.</p><p><strong>Images arrive as attachments?</strong> Ask IT to set the DWORD <code>Send Pictures With Document</code> to <code>0</code> under <code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Options\Mail</code>, so Outlook links the images instead of attaching them.</p><p>Older versions of classic Outlook show only the first frame of the animated logo. That frame is the full Fibon logo, so it still looks right.</p></div>
+      <div class="tip"><p><strong>Layout looks wrong after pasting?</strong> Paste again using Outlook’s special paste: right-click in the box and choose <strong>Keep Source Formatting</strong>.</p><p><strong>Images show a red X?</strong> Update Office (<strong>File</strong> &gt; <strong>Office Account</strong> &gt; <strong>Update Options</strong> &gt; <strong>Update Now</strong>), then paste the signature again.</p><p><strong>Images arrive as attachments?</strong> Ask IT to set the DWORD <code>Send Pictures With Document</code> to <code>0</code> under <code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Options\Mail</code>, so Outlook links the images instead of attaching them.</p><p>Older versions of classic Outlook show only the first frame of the animated logo. That frame is the complete Fibon O, so it still looks right.</p></div>
     </div>
     <div id="p-mac" class="pane" role="tabpanel" aria-labelledby="t-mac" hidden>
       <ol class="steps">
@@ -316,8 +316,8 @@ footer p{margin:0}
         </ul>
         <h3 style="margin-top:24px">The two logos</h3>
         <ul class="list">
-          <li><strong>Animated:</strong> the full Fibon logo holds still for three seconds, then the O makes a smooth quarter turn, on a loop.</li>
-          <li><strong>Still:</strong> the same logo without movement.</li>
+          <li><strong>Animated:</strong> the Fibon O holds still for two seconds, then makes a smooth quarter turn, on a loop.</li>
+          <li><strong>Still:</strong> the same O without movement.</li>
         </ul>
         <h3 style="margin-top:24px">On phones</h3>
         <ul class="list">
@@ -331,7 +331,7 @@ footer p{margin:0}
           <li>The sign-off, name, job title, office number and mobile sit straight after the <code>&lt;!-- SIGN-OFF --&gt;</code>, <code>&lt;!-- NAME --&gt;</code>, <code>&lt;!-- TITLE --&gt;</code>, <code>&lt;!-- PHONE --&gt;</code> and <code>&lt;!-- MOBILE --&gt;</code> markers. A line left empty on this page is left out of the file. The name is written in capitals, as in the signature.</li>
           <li>Every link is an <code>href="…"</code> value. Phone links are written <code>tel:+27105903069</code> with no spaces, and email links start with <code>mailto:</code>.</li>
           <li>The notice sits between <code>&lt;!-- NOTICE START --&gt;</code> and <code>&lt;!-- NOTICE END --&gt;</code>, and the image banner between <code>&lt;!-- BANNER START --&gt;</code> and <code>&lt;!-- BANNER END --&gt;</code>. Delete everything between a pair of markers, markers included, to remove it.</li>
-          <li>To swap the animated logo for the still one, change <code>fibon-signature-logo.gif</code> to <code>fibon-signature-logo.png</code>. Or switch to Still on this page and copy again.</li>
+          <li>To swap the animated logo for the still one, change <code>fibon-signature-o.gif</code> to <code>fibon-signature-o.png</code>. Or switch to Still on this page and copy again.</li>
           <li>The logo and icons load from <code>geeklabsolutions.github.io/fibon-email-signature/images/</code>. Renaming or deleting those files breaks every signature.</li>
         </ul>
         <div class="codehead"><h3 id="code-h">Current HTML code</h3><button class="btn small" type="button" id="copyCode">Copy HTML code</button></div>
@@ -350,12 +350,15 @@ footer p{margin:0}
 {
 const PROD = 'https://geeklabsolutions.github.io/fibon-email-signature/images/';
 const LOCAL = 'images/';
-const FILES = {anim: 'fibon-signature-logo.gif', still: 'fibon-signature-logo.png', phone: 'icon-phone.png', web: 'icon-web.png', pin: 'icon-location.png'};
+const FILES = {anim: 'fibon-signature-o.gif', still: 'fibon-signature-o.png', phone: 'icon-phone.png', web: 'icon-web.png', pin: 'icon-location.png'};
+// A file hosted somewhere else (for example on fibon.co.za) can replace its GitHub Pages address here,
+// for example {anim: 'https://fibon.co.za/wp-content/uploads/2026/12/fibon-signature-o.gif'}.
+const HOSTED = {};
 const SITE = 'https://fibon.co.za/';
 const MAP = 'https://maps.google.com/?q=Thornhill+Office+Park,+94+Bekker+Road,+Vorna+Valley,+Midrand,+1686';
 const F = 'Arial,Helvetica,sans-serif';
 const NAVY = '#0A2740', BLUE = '#55B2C7', GREEN = '#BFEB85', INK = '#0C1927', GREY = '#5B6666';
-const LOGO = {w: 216, h: 59, top: 40};
+const LOGO = {w: 140, h: 140, top: 15};
 const DISCLAIMER = 'This email message and any attached files are confidential and may be legally privileged. It is intended solely for the addressee. Except as specifically agreed in writing by Fibon Group (Pty) Ltd., Fibon Renewable Energy (Pty) Ltd., and/or its subsidiaries or affiliates, this content shall not be copied, reproduced, distributed, or disclosed to any other party whatsoever. Unless you are the intended recipient, any use, copying, or disclosure of the information is prohibited and may be unlawful. If you have received this message in error, please advise the sender and delete the message and its attachments.';
 const NOTICE_TEXT = {
   office: {head: '', close: 'We wish you a wonderful festive season and look forward to assisting you in the new year.', from: 'First day closed', to: 'Open again on', warn: 'The “open again” date is on or before the first day closed.', example: 'e.g. Our offices are closed over the festive season'},
@@ -377,7 +380,7 @@ const isPhone = s => /^\+?[\d\s()-]{6,}$/.test(s) && (s.match(/\d/g) || []).leng
 const tel = p => { const d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return '+' + d.slice(1).replace(/\+/g, ''); if (d.startsWith('0')) return '+27' + d.slice(1); return d; };
 const longDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return ''; const d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? '' : d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
 const local = k => LOCAL + FILES[k];
-const prod = k => PROD + FILES[k];
+const prod = k => HOSTED[k] || PROD + FILES[k];
 const css = (pad, size, lh, rest) => `padding:${pad};font-family:${F};font-size:${size}px;line-height:${lh}px;mso-line-height-rule:exactly;${rest}`;
 let banner = {url: '', w: 0, h: 0, state: 'idle'};
 
@@ -465,18 +468,18 @@ const SIG = (v, img) => {
     <td style="padding:0;">
       <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" bgcolor="${NAVY}" style="width:100%;max-width:600px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:${NAVY};">
         <tr>
-          <td bgcolor="${NAVY}" style="padding:20px 12px 22px 24px;background-color:${NAVY};">
+          <td bgcolor="${NAVY}" style="padding:20px 12px 22px 32px;background-color:${NAVY};">
             <!-- The logo and the details are two left-aligned tables: side by side on a computer, the details drop under the logo on a phone. -->
             <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
               <tr>
-                <td valign="top" style="width:${LOGO.w}px;padding:${LOGO.top}px 28px 22px 0;vertical-align:top;">
-                  <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.anim ? 'anim' : 'still')}" width="${LOGO.w}" height="${LOGO.h}" alt="Fibon" style="display:block;width:${LOGO.w}px;min-width:${LOGO.w}px;height:${LOGO.h}px;border:0;font-family:${F};font-size:26px;line-height:${LOGO.h}px;font-weight:bold;color:#FFFFFF;"></a>
+                <td valign="top" style="width:${LOGO.w}px;padding:${LOGO.top}px 36px 22px 0;vertical-align:top;">
+                  <a href="${SITE}" style="text-decoration:none;"><img src="${img(v.anim ? 'anim' : 'still')}" width="${LOGO.w}" height="${LOGO.h}" alt="Fibon" style="display:block;width:${LOGO.w}px;min-width:${LOGO.w}px;height:${LOGO.h}px;border:0;font-family:${F};font-size:24px;line-height:${LOGO.h}px;font-weight:bold;color:#FFFFFF;"></a>
                 </td>
               </tr>
             </table>
-            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="300" style="width:100%;max-width:300px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+            <table role="presentation" align="left" border="0" cellspacing="0" cellpadding="0" width="310" style="width:100%;max-width:310px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
               <tr>
-                <td valign="top" style="padding:1px 0 2px 22px;border-left:1px solid #FFFFFF;vertical-align:top;">
+                <td valign="top" style="padding:1px 0 2px 30px;border-left:1px solid #FFFFFF;vertical-align:top;">
                   <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
                     <!-- NAME -->
                     <tr><td style="${css('0', 20, 26, 'font-weight:bold;letter-spacing:0.5px;color:#FFFFFF;')}">${esc(v.name.toUpperCase())}</td></tr>${v.title ? `
@@ -523,7 +526,7 @@ function values() {
 }
 function docHTML(v) {
   const notes = ['Change the text after the SIGN-OFF, NAME, TITLE, PHONE and MOBILE markers.'];
-  if (v.anim) notes.push('For the still logo, change fibon-signature-logo.gif to fibon-signature-logo.png.');
+  if (v.anim) notes.push('For the still logo, change fibon-signature-o.gif to fibon-signature-o.png.');
   if (v.noticeOn) notes.push('To remove the notice, delete everything from NOTICE START to NOTICE END.');
   if (v.bannerOn) notes.push('To remove the banner, delete everything from BANNER START to BANNER END.');
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Fibon email signature</title>\n</head>\n<body style="margin:0;padding:24px;background-color:#ffffff;">\n<!-- Fibon email signature (' + (v.anim ? 'animated' : 'still') + ' logo). ' + notes.join(' ') + ' -->\n' + SIG(v, prod) + '\n</body>\n</html>\n';
